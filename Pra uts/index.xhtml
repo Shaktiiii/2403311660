@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login Admin</h2>
+
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="Masukkan username" />
+    </div>
+
+    <button id="loginBtn">Login</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script type="module">
+    import { loginPromise } from "./modules/promiseLogin.js";
+    import { showReport } from "./modules/report.js";
+
+    const btn = document.getElementById("loginBtn");
+    const result = document.getElementById("result");
+
+    btn.addEventListener("click", async () => {
+      const username = document.getElementById("username").value.trim();
+
+      result.textContent = "Memeriksa username...";
+
+      try {
+        // Jalankan promise login
+        const key = await loginPromise(username);
+        result.innerHTML = `
+          ✅ Login berhasil!<br>
+          Key: <b>${key}</b><br><br>
+          ${showReport(key)}
+        `;
+      } catch (err) {
+        result.textContent = err;
+      }
+    });
+  </script>
+</body>
+</html>

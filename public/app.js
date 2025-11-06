@@ -1,4 +1,4 @@
-const from = document.getElementById("loginFrom");
+const from = document.getElementById("loginForm");
 const messageBox = document.getElementById("message");
 
 function setMessage(text, type =  'info') {

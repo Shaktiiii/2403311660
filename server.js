@@ -22,10 +22,10 @@ app.post('/api/login', (req, res) => {
   }
 
   if (username === DEMO_USER.username && password === DEMO_USER.password) {
-    return res.status(200).json({ message: 'Login berhasil' });
+    return res.status(200).json({ message: 'Login berhasil'});
   }
 
-  return res.status(401).json({ message: 'Username atau password salah' });
+  return res.status(401).json({ message: 'Username atau password salah'});
 });
 
 app.get('*', (req, res) => {
